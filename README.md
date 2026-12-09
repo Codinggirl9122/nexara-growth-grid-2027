@@ -83,3 +83,4 @@ React + Vite Frontend
    - `GOOGLE_APPS_SCRIPT_URL` = your Google Apps Script Web App `/exec` URL
    - `APPS_SCRIPT_SECRET` = *(optional, must match `REGISTRATION_SECRET` in Apps Script if set)*
 4. Trigger a deploy. Every verified submission will automatically append a formatted row to the `Registrations` sheet and return a unique `NXG27-XXXXXX` Registration ID.
+   - Live Netlify URL: `https://nexara-growth-grid-2027.netlify.app`
