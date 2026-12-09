@@ -31,6 +31,7 @@ export default [
     files: [
       'netlify/functions/**/*.mjs',
       'functions/**/*.js',
+      'worker.js',
       'vite.config.js',
       'tailwind.config.js',
       'postcss.config.js',
