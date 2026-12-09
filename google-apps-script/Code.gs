@@ -128,8 +128,9 @@ function sendConfirmationEmail_(details) {
   const htmlBody =
     '<div style="margin:0;padding:24px;background-color:#F5F9FF;font-family:Arial,Helvetica,sans-serif;color:#061B42;">' +
     '<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #D9AA43;">' +
-    '<div style="background:linear-gradient(135deg,#04122D,#061B42,#0755B8);padding:28px 28px 22px;text-align:center;border-bottom:3px solid #D9AA43;">' +
-    '<p style="margin:0;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#F5D98D;font-weight:bold;">NEXARA NETWORK PRESENTS</p>' +
+    '<div style="background-color:#061B42;background:linear-gradient(135deg,#04122D,#061B42,#0755B8);padding:26px 28px 22px;text-align:center;border-bottom:3px solid #D9AA43;">' +
+    '<img src="https://nexara-growth-grid-2027.info-nexaranetwork.workers.dev/nexara-logo.png" alt="NEXARA NETWORK" height="54" style="display:block;margin:0 auto 12px;height:54px;width:auto;border:0;" />' +
+    '<p style="margin:0;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#F5D98D;font-weight:bold;">PRESENTS</p>' +
     '<h1 style="margin:8px 0 6px;font-size:28px;color:#ffffff;letter-spacing:0.5px;">GROWTH GRID <span style="color:#F5D98D;">2027</span></h1>' +
     '<p style="margin:0;font-size:12px;letter-spacing:2.5px;color:#35A9F5;font-weight:bold;">BUILD &bull; GROW &bull; SCALE</p>' +
     '</div>' +
