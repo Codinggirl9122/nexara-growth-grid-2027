@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #061B42;
+  --color-navy-deep: #04122D;
+  --color-royal: #0755B8;
+  --color-sky: #35A9F5;
+  --color-ice: #F5F9FF;
+  --color-gold: #D9AA43;
+  --color-gold-soft: #F5D98D;
+
+  --font-display: 'Outfit', 'DM Sans', system-ui, sans-serif;
+  --font-sans: 'DM Sans', 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F5F9FF;
+    color: #061B42;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  /* Keep browser-autofilled inputs crisp white with Deep Navy text */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #061B42 !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+.bg-nexara-hero {
+  background:
+    radial-gradient(circle at 78% 35%, rgba(53, 169, 245, 0.22) 0%, rgba(7, 85, 184, 0.14) 32%, transparent 65%),
+    radial-gradient(circle at 15% 80%, rgba(217, 170, 67, 0.1) 0%, transparent 45%),
+    linear-gradient(135deg, #04122D 0%, #061B42 45%, #073B84 100%);
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #D9AA43 0%, #F5D98D 50%, #C89328 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F5D98D 0%, #D9AA43 60%, #F5D98D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 170, 67, 0.55) 50%, transparent 100%);
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(53, 169, 245, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(53, 169, 245, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(7, 85, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 85, 184, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-invitation-hero {
+  background-color: #EEF5FF;
+  background-image:
+    radial-gradient(ellipse 72% 58% at 50% 22%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.45) 48%, transparent 76%),
+    radial-gradient(circle at 12% 40%, rgba(53, 169, 245, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 88% 30%, rgba(7, 85, 184, 0.15) 0%, transparent 48%),
+    radial-gradient(circle at 50% 62%, rgba(217, 170, 67, 0.12) 0%, transparent 52%),
+    linear-gradient(to right, rgba(7, 85, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 85, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, #F8FBFF 0%, #EDF4FF 60%, #E4EFFF 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+}
+
+.bg-invitation-stage {
+  background-color: #E8F1FF;
+  background-image:
+    radial-gradient(ellipse 68% 55% at 50% 24%, rgba(255, 255, 255, 0.85) 0%, transparent 70%),
+    radial-gradient(circle at 90% 28%, rgba(53, 169, 245, 0.18) 0%, transparent 44%),
+    radial-gradient(circle at 10% 78%, rgba(217, 170, 67, 0.13) 0%, transparent 44%),
+    radial-gradient(circle at 82% 86%, rgba(7, 85, 184, 0.11) 0%, transparent 46%),
+    linear-gradient(to right, rgba(7, 85, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 85, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, #E4EFFF 0%, #EFF6FF 52%, #E5EFFF 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+}
