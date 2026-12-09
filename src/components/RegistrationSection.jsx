@@ -127,7 +127,7 @@ export default function RegistrationSection() {
           body?.error ||
           (response.status === 404
             ? 'Registration endpoint is unavailable in this preview. Deploy on Cloudflare Pages or Netlify with GOOGLE_APPS_SCRIPT_URL configured.'
-            : 'Unable to save your registration right now. Please try again in a moment.')
+            : `Unable to save your registration right now (HTTP ${response.status}). Please try again in a moment.`)
         setSubmitError(message)
         return
       }

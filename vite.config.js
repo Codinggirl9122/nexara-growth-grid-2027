@@ -22,7 +22,7 @@ function localRegisterFunctionPlugin(env) {
 
     try {
       const coreUrl = pathToFileURL(
-        path.resolve(process.cwd(), 'shared/registerCore.js')
+        path.resolve(process.cwd(), 'functions/_shared/registerCore.js')
       ).href
       const { handleRegisterRequest } = await import(/* @vite-ignore */ `${coreUrl}?t=${Date.now()}`)
       const webReq = new Request('http://localhost/api/register', {
