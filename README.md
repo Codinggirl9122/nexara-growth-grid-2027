@@ -72,6 +72,20 @@ React + Vite Frontend
 
 ---
 
+## Cloudflare Pages Deployment Instructions (Recommended — No Hosting Badge)
+
+1. Push this repository to GitHub (`Codinggirl9122/nexara-growth-grid-2027`).
+2. In **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**, select the repository:
+   - **Framework preset:** `Vite` (or `None`)
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+3. Under **Settings → Environment variables** (Production & Preview), add:
+   - `GOOGLE_APPS_SCRIPT_URL` = your Google Apps Script Web App `/exec` URL
+   - `APPS_SCRIPT_SECRET` = *(optional, must match `REGISTRATION_SECRET` in Apps Script if set)*
+4. Deploy! Cloudflare Pages automatically deploys `functions/api/register.js` at `/api/register`.
+
+---
+
 ## Netlify Deployment Instructions
 
 1. Push this repository to GitHub / GitLab / Bitbucket (or deploy directly via Netlify CLI).

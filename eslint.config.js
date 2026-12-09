@@ -28,10 +28,17 @@ export default [
     },
   },
   {
-    files: ['netlify/functions/**/*.mjs', 'vite.config.js', 'tailwind.config.js', 'postcss.config.js'],
+    files: [
+      'netlify/functions/**/*.mjs',
+      'functions/**/*.js',
+      'shared/**/*.js',
+      'vite.config.js',
+      'tailwind.config.js',
+      'postcss.config.js',
+    ],
     languageOptions: {
       ecmaVersion: 2022,
-      globals: globals.node,
+      globals: { ...globals.browser, ...globals.node },
       sourceType: 'module',
     },
   },

@@ -107,7 +107,7 @@ export default function RegistrationSection() {
 
     try {
       const payload = sanitizePayloadForSubmit(formData, submissionId)
-      const response = await fetch('/.netlify/functions/register', {
+      const response = await fetch('/api/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -126,7 +126,7 @@ export default function RegistrationSection() {
         const message =
           body?.error ||
           (response.status === 404
-            ? 'Registration endpoint is unavailable in this preview. Deploy on Netlify or run "netlify dev" with GOOGLE_APPS_SCRIPT_URL configured.'
+            ? 'Registration endpoint is unavailable in this preview. Deploy on Cloudflare Pages or Netlify with GOOGLE_APPS_SCRIPT_URL configured.'
             : 'Unable to save your registration right now. Please try again in a moment.')
         setSubmitError(message)
         return
