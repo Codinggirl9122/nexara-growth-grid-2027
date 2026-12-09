@@ -110,3 +110,6 @@
     linear-gradient(180deg, #E4EFFF 0%, #EFF6FF 52%, #E5EFFF 100%);
   background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
 }
+
+/* Hide Netlify badge */
+div[class*="netlify"] { display: none !important; }
