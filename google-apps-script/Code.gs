@@ -458,18 +458,19 @@ function sendItineraryEmailToDelegate_(details, itineraryBlob) {
 }
 
 function testItineraryEmail() {
-  const testEmail = 'nishiiwork1234@gmail.com';
+  const testEmail = 'nishi@nexaranetwork.in';
   let fullName = 'Nishi';
-  let registrationId = 'NXG27-TEST01';
-  let companyName = '';
-  let attendeesCount = '1';
-  let additionalAttendees = '';
+  let registrationId = 'NXG27-TEST02';
+  let companyName = 'Nexara Network';
+  let attendeesCount = '2';
+  let additionalAttendees = 'Test Attendee 2';
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss ? ss.getSheetByName(SHEET_NAME) : null;
   if (sheet && sheet.getLastRow() >= 2) {
     const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 15).getValues();
-    for (let i = 0; i < rows.length; i += 1) {
+    // Search from newest row upward so the latest 2-attendee test row is used
+    for (let i = rows.length - 1; i >= 0; i -= 1) {
       if (String(rows[i][5] || '').trim().toLowerCase() === testEmail) {
         fullName = String(rows[i][3] || '').trim() || fullName;
         registrationId = String(rows[i][1] || '').trim() || registrationId;
@@ -493,7 +494,15 @@ function testItineraryEmail() {
     },
     blob
   );
-  Logger.log('Test itinerary email sent to ' + testEmail + ' (' + registrationId + ')');
+  Logger.log(
+    'Test itinerary email sent to ' +
+      testEmail +
+      ' (' +
+      registrationId +
+      ', seats: ' +
+      attendeesCount +
+      ')'
+  );
 }
 
 function sendItineraryToAllRegistered() {
