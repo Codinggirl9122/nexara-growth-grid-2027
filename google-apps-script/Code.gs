@@ -98,11 +98,13 @@ function sendConfirmationEmail_(details) {
   const regId = escapeHtml_(details.registrationId);
   const company = escapeHtml_(details.companyName || 'Individual Attendee');
   const attendeesCount = escapeHtml_(details.attendeesCount || '1');
-  const additional = details.additionalAttendees
-    ? '<p style="margin:6px 0 0;font-size:13px;color:#334155;"><strong>Accompanying Delegates:</strong> ' +
+  let additional = '';
+  if (details.additionalAttendees) {
+    additional =
+      '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#334155;"><strong>Accompanying Delegates:</strong> ' +
       escapeHtml_(details.additionalAttendees) +
-      '</p>'
-    : '';
+      '</td></tr>';
+  }
 
   const subject =
     'Registration Confirmed: ' + regId + ' | NEXARA NETWORK – GROWTH GRID 2027';
@@ -126,16 +128,55 @@ function sendConfirmationEmail_(details) {
     'Warm regards,\nNEXARA NETWORK\nTogether for a Stronger, Smarter Tomorrow.';
 
   const htmlBody =
-    '<div style="margin:0;padding:24px;background-color:#F5F9FF;font-family:Arial,Helvetica,sans-serif;color:#061B42;">' +
-    '<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #D9AA43;">' +
-    '<div style="background-color:#061B42;background:linear-gradient(135deg,#04122D,#061B42,#0755B8);padding:26px 28px 22px;text-align:center;border-bottom:3px solid #D9AA43;">' +
-    '<img src="https://nexara-growth-grid-2027.info-nexaranetwork.workers.dev/nexara-logo.png" alt="NEXARA NETWORK" height="54" style="display:block;margin:0 auto 12px;height:54px;width:auto;border:0;" />' +
-    '<p style="margin:0;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#F5D98D;font-weight:bold;">PRESENTS</p>' +
-    '<h1 style="margin:8px 0 6px;font-size:28px;color:#ffffff;letter-spacing:0.5px;">GROWTH GRID <span style="color:#F5D98D;">2027</span></h1>' +
-    '<p style="margin:0;font-size:12px;letter-spacing:2.5px;color:#35A9F5;font-weight:bold;">BUILD &bull; GROW &bull; SCALE</p>' +
-    '</div>' +
-    '<div style="padding:28px;">' +
-    '<p style="margin:0 0 12px;font-size:18px;font-weight:bold;color:#061B42;">Dear ' +
+    '<!DOCTYPE html>' +
+    '<html lang="en">' +
+    '<head>' +
+    '<meta charset="UTF-8" />' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
+    '<meta http-equiv="X-UA-Compatible" content="IE=edge" />' +
+    '<title>' + subject + '</title>' +
+    '<style type="text/css">' +
+    'body, table, td, p, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }' +
+    'table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; }' +
+    'img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; max-width: 100% !important; height: auto !important; }' +
+    '@media only screen and (max-width: 600px) {' +
+    '  .outer-wrap { padding: 16px 10px !important; }' +
+    '  .container { width: 100% !important; max-width: 100% !important; }' +
+    '  .card { width: 100% !important; border-radius: 14px !important; }' +
+    '  .card-header { width: 100% !important; padding: 20px 16px !important; box-sizing: border-box !important; }' +
+    '  .card-body { width: 100% !important; padding: 20px 16px !important; box-sizing: border-box !important; }' +
+    '  .details-box { width: 100% !important; padding: 14px 14px !important; box-sizing: border-box !important; }' +
+    '  .reg-id-box { width: 100% !important; padding: 14px 12px !important; box-sizing: border-box !important; }' +
+    '  .reg-id-label { font-size: 10px !important; letter-spacing: 1px !important; white-space: nowrap !important; }' +
+    '  .reg-id-code { font-size: 19px !important; letter-spacing: 1px !important; white-space: nowrap !important; word-break: keep-all !important; }' +
+    '  h1, h2 { font-size: 22px !important; line-height: 1.3 !important; }' +
+    '  p { font-size: 15px !important; line-height: 1.6 !important; }' +
+    '  .lead-greeting { font-size: 18px !important; line-height: 1.35 !important; }' +
+    '  .footer-cell { padding: 14px 16px !important; }' +
+    '}' +
+    '</style>' +
+    '</head>' +
+    '<body style="margin:0;padding:0;background-color:#F5F9FF;font-family:Arial,Helvetica,sans-serif;color:#061B42;width:100% !important;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#F5F9FF;margin:0;padding:0;">' +
+    '<tr>' +
+    '<td align="center" class="outer-wrap" style="padding:20px 12px;">' +
+    '<table role="presentation" class="container" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td style="padding:0;">' +
+    '<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#ffffff;border:1px solid #D9AA43;border-radius:18px;overflow:hidden;box-sizing:border-box;">' +
+    /* Header */
+    '<tr>' +
+    '<td align="center" class="card-header" style="width:100%;box-sizing:border-box;background-color:#061B42;background-image:linear-gradient(135deg,#04122D,#061B42,#0755B8);padding:24px 20px 20px;text-align:center;border-bottom:3px solid #D9AA43;">' +
+    '<img src="https://nexara-growth-grid-2027.info-nexaranetwork.workers.dev/nexara-logo.png" alt="NEXARA NETWORK" height="48" style="display:block;margin:0 auto 10px;max-width:100% !important;height:48px;width:auto;border:0;" />' +
+    '<div style="margin:0;font-size:11px;line-height:1.4;letter-spacing:2.5px;text-transform:uppercase;color:#F5D98D;font-weight:bold;">PRESENTS</div>' +
+    '<h1 style="margin:8px 0 6px;font-size:28px;line-height:1.25;color:#ffffff;letter-spacing:0.5px;font-weight:bold;">GROWTH GRID <span style="color:#F5D98D;">2027</span></h1>' +
+    '<div style="margin:0;font-size:12px;line-height:1.4;letter-spacing:2px;color:#35A9F5;font-weight:bold;">BUILD &bull; GROW &bull; SCALE</div>' +
+    '</td>' +
+    '</tr>' +
+    /* Body */
+    '<tr>' +
+    '<td class="card-body" style="width:100%;box-sizing:border-box;padding:26px 24px;background-color:#ffffff;color:#061B42;">' +
+    '<p class="lead-greeting" style="margin:0 0 12px;font-size:18px;line-height:1.4;font-weight:bold;color:#061B42;">Dear ' +
     fullName +
     ',</p>' +
     '<p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#1e293b;">' +
@@ -144,36 +185,59 @@ function sendConfirmationEmail_(details) {
     '<p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#0755B8;font-weight:bold;">' +
     'We will be eagerly waiting to host you at the event!' +
     '</p>' +
-    '<div style="background:#061B42;border:1px solid #D9AA43;border-radius:12px;padding:16px 20px;text-align:center;margin-bottom:20px;">' +
-    '<p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#F5D98D;">Unique Registration ID</p>' +
-    '<p style="margin:6px 0 0;font-size:22px;font-weight:bold;letter-spacing:2px;color:#ffffff;font-family:monospace;">' +
+    /* Registration ID Box */
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:20px;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td align="center" class="reg-id-box" style="width:100%;box-sizing:border-box;background-color:#061B42;border:1px solid #D9AA43;border-radius:12px;padding:16px 20px;text-align:center;">' +
+    '<div class="reg-id-label" style="margin:0;font-size:11px;line-height:1.4;letter-spacing:1.5px;text-transform:uppercase;color:#F5D98D;white-space:nowrap;">Unique Registration ID</div>' +
+    '<div class="reg-id-code" style="margin:6px 0 0;font-size:22px;line-height:1.3;font-weight:bold;letter-spacing:1px;color:#ffffff;font-family:\'Courier New\',Courier,monospace;white-space:nowrap;word-break:keep-all;">' +
     regId +
-    '</p>' +
     '</div>' +
-    '<div style="background:#F5F9FF;border-radius:12px;padding:16px 18px;border:1px solid #dbeafe;margin-bottom:18px;">' +
-    '<p style="margin:0 0 6px;font-size:13px;color:#334155;"><strong>Delegate:</strong> ' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    /* Event Details Card */
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:18px;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td class="details-box" style="width:100%;box-sizing:border-box;background-color:#F5F9FF;border-radius:12px;padding:16px 18px;border:1px solid #dbeafe;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;box-sizing:border-box;">' +
+    '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#334155;"><strong>Delegate:</strong> ' +
     fullName +
     ' (' +
     company +
-    ')</p>' +
-    '<p style="margin:0 0 6px;font-size:13px;color:#334155;"><strong>Seats Reserved:</strong> ' +
+    ')</td></tr>' +
+    '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#334155;"><strong>Seats Reserved:</strong> ' +
     attendeesCount +
-    '</p>' +
+    '</td></tr>' +
     additional +
-    '<hr style="border:none;border-top:1px solid #cbd5e1;margin:12px 0;" />' +
-    '<p style="margin:0 0 6px;font-size:13px;color:#061B42;"><strong>Date:</strong> 23 December 2026</p>' +
-    '<p style="margin:0 0 6px;font-size:13px;color:#061B42;"><strong>Time:</strong> 10:00 AM &ndash; 5:00 PM</p>' +
-    '<p style="margin:0;font-size:13px;color:#061B42;"><strong>Venue:</strong> THE GAURS SAROVAR PREMIERE, Gaur City Club, GH-01, Sector 04, Greater Noida West, India, 201309</p>' +
-    '</div>' +
+    '<tr><td style="padding:6px 0 12px;"><div style="height:1px;line-height:1px;background-color:#cbd5e1;">&nbsp;</div></td></tr>' +
+    '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#061B42;"><strong>Date:</strong> 23 December 2026</td></tr>' +
+    '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#061B42;"><strong>Time:</strong> 10:00 AM &ndash; 5:00 PM</td></tr>' +
+    '<tr><td style="padding:0;font-size:13px;line-height:1.5;color:#061B42;"><strong>Venue:</strong> THE GAURS SAROVAR PREMIERE, Gaur City Club, GH-01, Sector 04, Greater Noida West, India, 201309</td></tr>' +
+    '</table>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
     '<p style="margin:0;font-size:12px;line-height:1.5;color:#475569;">' +
-    'Need assistance? Reach us at <strong>+91 991150 6677</strong> or <a href="mailto:info@nexaranetwork.in" style="color:#0755B8;">info@nexaranetwork.in</a>.' +
+    'Need assistance? Reach us at <strong>+91 991150 6677</strong> or <a href="mailto:info@nexaranetwork.in" style="color:#0755B8;text-decoration:underline;">info@nexaranetwork.in</a>.' +
     '</p>' +
-    '</div>' +
-    '<div style="background:#061B42;padding:14px 20px;text-align:center;color:#F5D98D;font-size:12px;">' +
+    '</td>' +
+    '</tr>' +
+    /* Footer */
+    '<tr>' +
+    '<td align="center" class="footer-cell" style="width:100%;box-sizing:border-box;background-color:#061B42;padding:14px 20px;text-align:center;color:#F5D98D;font-size:12px;line-height:1.4;">' +
     '<em>Together for a Stronger, Smarter Tomorrow.</em>' +
-    '</div>' +
-    '</div>' +
-    '</div>';
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</body>' +
+    '</html>';
 
   MailApp.sendEmail({
     to: recipient,
@@ -189,6 +253,283 @@ function sendConfirmationEmail_(details) {
 function testEmailPermission() {
   // Run this once from the Apps Script editor toolbar to authorize MailApp permissions.
   Logger.log('Remaining daily email quota: ' + MailApp.getRemainingDailyQuota());
+}
+
+const ITINERARY_IMAGE_URL =
+  'https://nexara-growth-grid-2027.info-nexaranetwork.workers.dev/itinerary.jpg';
+
+function getItineraryBlob_() {
+  const res = UrlFetchApp.fetch(ITINERARY_IMAGE_URL);
+  return res.getBlob().setName('Nexara-Growth-Grid-2027-Itinerary.jpg');
+}
+
+function sendItineraryEmailToDelegate_(details, itineraryBlob) {
+  const recipient = String(details.emailAddress || '').trim();
+  if (!recipient) return false;
+
+  const rawName = String(details.fullName || '').trim() || 'Guest';
+  const fullName = escapeHtml_(rawName);
+  const regId = escapeHtml_(String(details.registrationId || '').trim());
+
+  const subject = 'NEXARA NETWORK: GROWTH GRID 2027 – Event Itinerary';
+
+  const regIdPlain = regId ? 'Your Unique Registration ID: ' + details.registrationId + '\n\n' : '';
+  const plainBody =
+    'Dear ' +
+    rawName +
+    ',\n\n' +
+    'Thank you for registering for NEXARA NETWORK – GROWTH GRID 2027. Your seat is confirmed, and we look forward to welcoming you as we unveil Nexara 360 together.\n\n' +
+    'Please find the official event itinerary attached to this email so you can plan your day smoothly. We kindly request you to arrive by 9:30 AM for registration and keep your Unique Registration ID handy at the venue.\n\n' +
+    regIdPlain +
+    'Event Details:\n\n' +
+    'Date: 23 December 2026\n' +
+    'Venue: THE GAURS SAROVAR PREMIERE, Gaur City Club, GH-01, Sector 04, Greater Noida West, India, 201309\n\n' +
+    'For any assistance, feel free to reach us at +91 991150 6677 or info@nexaranetwork.in\n\n' +
+    'We look forward to hosting you!\n\n' +
+    'Warm regards,\n' +
+    'Team Nexara Network\n' +
+    'Email: info@nexaranetwork.in\n' +
+    'Contact: +91 9911506677\n' +
+    'Connecting Networks. Empowering Futures.';
+
+  let regIdBlock = '';
+  if (regId) {
+    regIdBlock =
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:18px;box-sizing:border-box;">' +
+      '<tr>' +
+      '<td align="center" class="reg-id-box" style="width:100%;box-sizing:border-box;background-color:#061B42;border:1px solid #D9AA43;border-radius:12px;padding:14px 18px;text-align:center;">' +
+      '<div class="reg-id-label" style="margin:0;font-size:11px;line-height:1.4;letter-spacing:1.5px;text-transform:uppercase;color:#F5D98D;white-space:nowrap;">Your Unique Registration ID</div>' +
+      '<div class="reg-id-code" style="margin:6px 0 0;font-size:21px;line-height:1.3;font-weight:bold;letter-spacing:1px;color:#ffffff;font-family:\'Courier New\',Courier,monospace;white-space:nowrap;word-break:keep-all;">' +
+      regId +
+      '</div>' +
+      '</td>' +
+      '</tr>' +
+      '</table>';
+  }
+
+  const htmlBody =
+    '<!DOCTYPE html>' +
+    '<html lang="en">' +
+    '<head>' +
+    '<meta charset="UTF-8" />' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
+    '<meta http-equiv="X-UA-Compatible" content="IE=edge" />' +
+    '<title>' + subject + '</title>' +
+    '<style type="text/css">' +
+    'body, table, td, p, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }' +
+    'table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; }' +
+    'img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; max-width: 100% !important; height: auto !important; }' +
+    '@media only screen and (max-width: 600px) {' +
+    '  .outer-wrap { padding: 16px 10px !important; }' +
+    '  .container { width: 100% !important; max-width: 100% !important; }' +
+    '  .card { width: 100% !important; border-radius: 14px !important; }' +
+    '  .card-header { width: 100% !important; padding: 20px 16px !important; box-sizing: border-box !important; }' +
+    '  .card-body { width: 100% !important; padding: 20px 16px !important; box-sizing: border-box !important; }' +
+    '  .details-box { width: 100% !important; padding: 14px !important; box-sizing: border-box !important; }' +
+    '  .reg-id-box { width: 100% !important; padding: 14px 12px !important; box-sizing: border-box !important; }' +
+    '  .reg-id-label { font-size: 10px !important; letter-spacing: 1px !important; white-space: nowrap !important; }' +
+    '  .reg-id-code { font-size: 19px !important; letter-spacing: 1px !important; white-space: nowrap !important; word-break: keep-all !important; }' +
+    '  h1, h2 { font-size: 22px !important; line-height: 1.3 !important; }' +
+    '  p { font-size: 15px !important; line-height: 1.6 !important; }' +
+    '  .lead-greeting { font-size: 18px !important; line-height: 1.35 !important; }' +
+    '  .footer-cell { padding: 14px 16px !important; }' +
+    '}' +
+    '</style>' +
+    '</head>' +
+    '<body style="margin:0;padding:0;background-color:#F5F9FF;font-family:Arial,Helvetica,sans-serif;color:#061B42;width:100% !important;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#F5F9FF;margin:0;padding:0;">' +
+    '<tr>' +
+    '<td align="center" class="outer-wrap" style="padding:20px 12px;">' +
+    '<table role="presentation" class="container" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td style="padding:0;">' +
+    '<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#ffffff;border:1px solid #D9AA43;border-radius:18px;overflow:hidden;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td align="center" class="card-header" style="width:100%;box-sizing:border-box;background-color:#061B42;background-image:linear-gradient(135deg,#04122D,#061B42,#0755B8);padding:24px 20px 20px;text-align:center;border-bottom:3px solid #D9AA43;">' +
+    '<img src="https://nexara-growth-grid-2027.info-nexaranetwork.workers.dev/nexara-logo.png" alt="NEXARA NETWORK" height="48" style="display:block;margin:0 auto 10px;max-width:100% !important;height:48px;width:auto;border:0;" />' +
+    '<div style="margin:0;font-size:11px;line-height:1.4;letter-spacing:2.5px;text-transform:uppercase;color:#F5D98D;font-weight:bold;">OFFICIAL EVENT ITINERARY</div>' +
+    '<h1 style="margin:8px 0 6px;font-size:28px;line-height:1.25;color:#ffffff;letter-spacing:0.5px;font-weight:bold;">GROWTH GRID <span style="color:#F5D98D;">2027</span></h1>' +
+    '<div style="margin:0;font-size:12px;line-height:1.4;letter-spacing:2px;color:#35A9F5;font-weight:bold;">BUILD &bull; GROW &bull; SCALE</div>' +
+    '</td>' +
+    '</tr>' +
+    '<tr>' +
+    '<td class="card-body" style="width:100%;box-sizing:border-box;padding:26px 24px;background-color:#ffffff;color:#061B42;">' +
+    '<p class="lead-greeting" style="margin:0 0 12px;font-size:18px;line-height:1.4;font-weight:bold;color:#061B42;">Dear ' +
+    fullName +
+    ',</p>' +
+    '<p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#1e293b;">' +
+    'Thank you for registering for <strong>NEXARA NETWORK &ndash; GROWTH GRID 2027</strong>. Your seat is confirmed, and we look forward to welcoming you as we unveil <strong>Nexara 360</strong> together.' +
+    '</p>' +
+    '<p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#1e293b;">' +
+    'Please find the official event itinerary attached to this email so you can plan your day smoothly. We kindly request you to arrive by <strong>9:30 AM</strong> for registration and keep your <strong>Unique Registration ID</strong> handy at the venue.' +
+    '</p>' +
+    regIdBlock +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:18px;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td class="details-box" style="width:100%;box-sizing:border-box;background-color:#F5F9FF;border-radius:12px;padding:16px 18px;border:1px solid #dbeafe;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;box-sizing:border-box;">' +
+    '<tr><td style="padding:0 0 8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:bold;color:#0755B8;">Event Details</td></tr>' +
+    '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#061B42;"><strong>Date:</strong> 23 December 2026</td></tr>' +
+    '<tr><td style="padding:0;font-size:13px;line-height:1.5;color:#061B42;"><strong>Venue:</strong> THE GAURS SAROVAR PREMIERE, Gaur City Club, GH-01, Sector 04, Greater Noida West, India, 201309</td></tr>' +
+    '</table>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:18px;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td align="center" style="padding:0;">' +
+    '<img src="' +
+    ITINERARY_IMAGE_URL +
+    '" alt="NEXARA NETWORK – GROWTH GRID 2027 Event Itinerary" style="display:block;width:100%;max-width:100% !important;height:auto !important;border-radius:12px;border:1px solid #D9AA43;" />' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '<p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#334155;">' +
+    'For any assistance, feel free to reach us at <strong>+91 991150 6677</strong> or <a href="mailto:info@nexaranetwork.in" style="color:#0755B8;text-decoration:underline;">info@nexaranetwork.in</a>.' +
+    '</p>' +
+    '<p style="margin:0 0 16px;font-size:14px;line-height:1.6;font-weight:bold;color:#0755B8;">' +
+    'We look forward to hosting you!' +
+    '</p>' +
+    '<p style="margin:0;font-size:13px;line-height:1.6;color:#061B42;">' +
+    'Warm regards,<br />' +
+    '<strong>Team Nexara Network</strong><br />' +
+    'Email: <a href="mailto:info@nexaranetwork.in" style="color:#0755B8;text-decoration:none;">info@nexaranetwork.in</a><br />' +
+    'Contact: +91 9911506677' +
+    '</p>' +
+    '</td>' +
+    '</tr>' +
+    '<tr>' +
+    '<td align="center" class="footer-cell" style="width:100%;box-sizing:border-box;background-color:#061B42;padding:14px 20px;text-align:center;color:#F5D98D;font-size:12px;line-height:1.4;">' +
+    '<em>Connecting Networks. Empowering Futures.</em>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</body>' +
+    '</html>';
+
+  const mailOpts = {
+    to: recipient,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody,
+    name: 'NEXARA NETWORK – Growth Grid 2027',
+  };
+  if (itineraryBlob) {
+    mailOpts.attachments = [itineraryBlob];
+  }
+
+  MailApp.sendEmail(mailOpts);
+  return true;
+}
+
+function testItineraryEmail() {
+  const testEmail = 'nishiiwork1234@gmail.com';
+  let fullName = 'Nishi';
+  let registrationId = 'NXG27-TEST01';
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss ? ss.getSheetByName(SHEET_NAME) : null;
+  if (sheet && sheet.getLastRow() >= 2) {
+    const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 6).getValues();
+    for (let i = 0; i < rows.length; i += 1) {
+      if (String(rows[i][5] || '').trim().toLowerCase() === testEmail) {
+        fullName = String(rows[i][3] || '').trim() || fullName;
+        registrationId = String(rows[i][1] || '').trim() || registrationId;
+        break;
+      }
+    }
+  }
+
+  const blob = getItineraryBlob_();
+  sendItineraryEmailToDelegate_(
+    {
+      fullName: fullName,
+      emailAddress: testEmail,
+      registrationId: registrationId,
+    },
+    blob
+  );
+  Logger.log('Test itinerary email sent to ' + testEmail + ' (' + registrationId + ')');
+}
+
+function sendItineraryToAllRegistered() {
+  const sheet = getOrCreateSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) {
+    Logger.log('No registrations found.');
+    return;
+  }
+
+  const itineraryCol = 19; // Column S
+  const headerCell = sheet.getRange(1, itineraryCol);
+  if (!String(headerCell.getValue() || '').trim()) {
+    headerCell
+      .setValue('Itinerary Sent')
+      .setBackground('#061B42')
+      .setFontColor('#F5D98D')
+      .setFontWeight('bold');
+  }
+
+  const dataRange = sheet.getRange(2, 1, lastRow - 1, itineraryCol);
+  const rows = dataRange.getValues();
+  const itineraryBlob = getItineraryBlob_();
+  const seenEmails = {};
+  const timestamp =
+    Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd/MM/yyyy HH:mm') + ' IST';
+
+  let sentCount = 0;
+  let skippedCount = 0;
+
+  for (let i = 0; i < rows.length; i += 1) {
+    const row = rows[i];
+    const regId = String(row[1] || '').trim();
+    const fullName = String(row[3] || '').trim() || 'Guest';
+    const emailRaw = String(row[5] || '').trim();
+    const emailKey = emailRaw.toLowerCase();
+    const alreadySent = String(row[itineraryCol - 1] || '').trim();
+
+    if (!emailKey || emailKey.indexOf('@') === -1) {
+      skippedCount += 1;
+      continue;
+    }
+
+    if (alreadySent || seenEmails[emailKey]) {
+      if (seenEmails[emailKey] && !alreadySent) {
+        sheet.getRange(i + 2, itineraryCol).setValue('Duplicate skipped (' + timestamp + ')');
+      }
+      skippedCount += 1;
+      continue;
+    }
+
+    sendItineraryEmailToDelegate_(
+      {
+        fullName: fullName,
+        emailAddress: emailRaw,
+        registrationId: regId,
+      },
+      itineraryBlob
+    );
+
+    seenEmails[emailKey] = true;
+    sheet.getRange(i + 2, itineraryCol).setValue('Sent (' + timestamp + ')');
+    sentCount += 1;
+    Utilities.sleep(250);
+  }
+
+  Logger.log(
+    'Itinerary blast complete. Sent: ' +
+      sentCount +
+      ', Skipped: ' +
+      skippedCount +
+      ', Remaining quota: ' +
+      MailApp.getRemainingDailyQuota()
+  );
 }
 
 function doGet() {
