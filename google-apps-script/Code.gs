@@ -101,7 +101,9 @@ function sendConfirmationEmail_(details) {
   let additional = '';
   if (details.additionalAttendees) {
     additional =
-      '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#334155;"><strong>Accompanying Delegates:</strong> ' +
+      '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#334155;"><strong>Reserved Seat Names:</strong> ' +
+      fullName +
+      ', ' +
       escapeHtml_(details.additionalAttendees) +
       '</td></tr>';
   }
@@ -270,9 +272,18 @@ function sendItineraryEmailToDelegate_(details, itineraryBlob) {
 
   const rawName = String(details.fullName || '').trim() || 'Guest';
   const fullName = escapeHtml_(rawName);
+  const companyRaw = String(details.companyName || '').trim();
+  const company = companyRaw ? ' (' + escapeHtml_(companyRaw) + ')' : '';
   const regId = escapeHtml_(String(details.registrationId || '').trim());
+  const attendeesCount = escapeHtml_(String(details.attendeesCount || '1').trim());
+  const additionalRaw = String(details.additionalAttendees || '').trim();
 
   const subject = 'NEXARA NETWORK: GROWTH GRID 2027 – Event Itinerary';
+
+  const seatNamesPlain = additionalRaw
+    ? 'Reserved Seat Names: ' + rawName + ', ' + additionalRaw + '\n'
+    : '';
+  const regIdPlain = regId ? 'Registration ID: ' + details.registrationId + '\n' : '';
 
   const plainBody =
     'Dear ' +
@@ -281,6 +292,15 @@ function sendItineraryEmailToDelegate_(details, itineraryBlob) {
     'Thank you for registering for NEXARA NETWORK – GROWTH GRID 2027. Your seat is confirmed, and we look forward to welcoming you as we unveil Nexara 360 together.\n\n' +
     'Please find the official event itinerary attached to this email so you can plan your day smoothly. We kindly request you to arrive by 9:30 AM for registration and keep your Unique QR Code Received via mail or whatsapp handy at the venue.\n\n' +
     'Event Details:\n\n' +
+    'Delegate: ' +
+    rawName +
+    (companyRaw ? ' (' + companyRaw + ')' : '') +
+    '\n' +
+    'Seats Reserved: ' +
+    String(details.attendeesCount || '1').trim() +
+    '\n' +
+    seatNamesPlain +
+    regIdPlain +
     'Date: 23 December 2026\n' +
     'Venue: THE GAURS SAROVAR PREMIERE, Gaur City Club, GH-01, Sector 04, Greater Noida West, India, 201309\n\n' +
     'For any assistance, feel free to reach us at +91 991150 6677 or info@nexaranetwork.in\n\n' +
@@ -290,6 +310,16 @@ function sendItineraryEmailToDelegate_(details, itineraryBlob) {
     'Email: info@nexaranetwork.in\n' +
     'Contact: +91 9911506677\n' +
     'Connecting Networks. Empowering Futures.';
+
+  let seatNamesRow = '';
+  if (additionalRaw) {
+    seatNamesRow =
+      '<tr><td style="padding:0 0 6px;font-size:13px;line-height:1.5;color:#334155;"><strong>Reserved Seat Names:</strong> ' +
+      fullName +
+      ', ' +
+      escapeHtml_(additionalRaw) +
+      '</td></tr>';
+  }
 
   let regIdRow = '';
   if (regId) {
@@ -357,8 +387,17 @@ function sendItineraryEmailToDelegate_(details, itineraryBlob) {
     '<tr>' +
     '<td class="details-box" style="width:100%;box-sizing:border-box;background-color:#F5F9FF;border-radius:10px;padding:12px 15px;border:1px solid #dbeafe;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;box-sizing:border-box;">' +
-    '<tr><td style="padding:0 0 6px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:bold;color:#0755B8;">Event Details</td></tr>' +
+    '<tr><td style="padding:0 0 6px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:bold;color:#0755B8;">Event &amp; Seat Details</td></tr>' +
+    '<tr><td style="padding:0 0 5px;font-size:13px;line-height:1.45;color:#334155;"><strong>Delegate:</strong> ' +
+    fullName +
+    company +
+    '</td></tr>' +
+    '<tr><td style="padding:0 0 5px;font-size:13px;line-height:1.45;color:#334155;"><strong>Seats Reserved:</strong> ' +
+    attendeesCount +
+    '</td></tr>' +
+    seatNamesRow +
     regIdRow +
+    '<tr><td style="padding:4px 0 8px;"><div style="height:1px;line-height:1px;background-color:#cbd5e1;">&nbsp;</div></td></tr>' +
     '<tr><td style="padding:0 0 5px;font-size:13px;line-height:1.45;color:#061B42;"><strong>Date:</strong> 23 December 2026</td></tr>' +
     '<tr><td style="padding:0;font-size:13px;line-height:1.45;color:#061B42;"><strong>Venue:</strong> THE GAURS SAROVAR PREMIERE, Gaur City Club, GH-01, Sector 04, Greater Noida West, India, 201309</td></tr>' +
     '</table>' +
@@ -422,15 +461,21 @@ function testItineraryEmail() {
   const testEmail = 'nishiiwork1234@gmail.com';
   let fullName = 'Nishi';
   let registrationId = 'NXG27-TEST01';
+  let companyName = '';
+  let attendeesCount = '1';
+  let additionalAttendees = '';
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss ? ss.getSheetByName(SHEET_NAME) : null;
   if (sheet && sheet.getLastRow() >= 2) {
-    const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 6).getValues();
+    const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 15).getValues();
     for (let i = 0; i < rows.length; i += 1) {
       if (String(rows[i][5] || '').trim().toLowerCase() === testEmail) {
         fullName = String(rows[i][3] || '').trim() || fullName;
         registrationId = String(rows[i][1] || '').trim() || registrationId;
+        companyName = String(rows[i][7] || '').trim();
+        attendeesCount = String(rows[i][13] || '').trim() || '1';
+        additionalAttendees = String(rows[i][14] || '').trim();
         break;
       }
     }
@@ -442,6 +487,9 @@ function testItineraryEmail() {
       fullName: fullName,
       emailAddress: testEmail,
       registrationId: registrationId,
+      companyName: companyName,
+      attendeesCount: attendeesCount,
+      additionalAttendees: additionalAttendees,
     },
     blob
   );
@@ -481,6 +529,9 @@ function sendItineraryToAllRegistered() {
     const regId = String(row[1] || '').trim();
     const fullName = String(row[3] || '').trim() || 'Guest';
     const emailRaw = String(row[5] || '').trim();
+    const companyName = String(row[7] || '').trim();
+    const attendeesCount = String(row[13] || '').trim() || '1';
+    const additionalAttendees = String(row[14] || '').trim();
     const emailKey = emailRaw.toLowerCase();
     const alreadySent = String(row[itineraryCol - 1] || '').trim();
 
@@ -502,6 +553,9 @@ function sendItineraryToAllRegistered() {
         fullName: fullName,
         emailAddress: emailRaw,
         registrationId: regId,
+        companyName: companyName,
+        attendeesCount: attendeesCount,
+        additionalAttendees: additionalAttendees,
       },
       itineraryBlob
     );
