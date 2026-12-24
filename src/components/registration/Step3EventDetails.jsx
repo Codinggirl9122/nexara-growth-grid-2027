@@ -74,11 +74,10 @@ export default function Step3EventDetails({ data, errors, onChange, onBack, onNe
                 role="radio"
                 aria-checked={selected}
                 onClick={() => onChange('nexara360Interest', option.value)}
-                className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition cursor-pointer ${
-                  selected
-                    ? 'border-[#0755B8] bg-[#061B42] text-white shadow-md'
-                    : 'border-[#061B42]/15 bg-white text-[#061B42] hover:border-[#35A9F5] hover:bg-[#F5F9FF]'
-                }`}
+                className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition cursor-pointer ${selected
+                  ? 'border-[#0755B8] bg-[#061B42] text-white shadow-md'
+                  : 'border-[#061B42]/15 bg-white text-[#061B42] hover:border-[#35A9F5] hover:bg-[#F5F9FF]'
+                  }`}
               >
                 <span className={`text-sm font-bold ${selected ? 'text-[#F5D98D]' : 'text-[#061B42]'}`}>
                   {option.label}
@@ -112,11 +111,10 @@ export default function Step3EventDetails({ data, errors, onChange, onBack, onNe
                 role="radio"
                 aria-checked={selected}
                 onClick={() => handleAttendeeCountChange(option.value)}
-                className={`rounded-xl border py-3 px-2 text-center transition cursor-pointer ${
-                  selected
-                    ? 'border-[#0755B8] bg-[#0755B8] text-white shadow-sm'
-                    : 'border-[#061B42]/15 bg-white text-[#061B42] hover:border-[#35A9F5] hover:bg-[#F5F9FF]'
-                }`}
+                className={`rounded-xl border py-3 px-2 text-center transition cursor-pointer ${selected
+                  ? 'border-[#0755B8] bg-[#0755B8] text-white shadow-sm'
+                  : 'border-[#061B42]/15 bg-white text-[#061B42] hover:border-[#35A9F5] hover:bg-[#F5F9FF]'
+                  }`}
               >
                 <span className="block text-sm sm:text-base font-bold">{option.short}</span>
                 <span className={`hidden sm:block text-[11px] ${selected ? 'text-white/85' : 'text-[#061B42]/55'}`}>
@@ -144,8 +142,8 @@ export default function Step3EventDetails({ data, errors, onChange, onBack, onNe
             transition={{ duration: 0.28 }}
             className="overflow-hidden"
           >
-            <div className="rounded-2xl border border-[#35A9F5]/35 bg-[#F5F9FF] p-4 sm:p-5 space-y-3.5">
-              <div className="flex items-center justify-between gap-2">
+            <div className="rounded-2xl border border-[#35A9F5]/35 bg-[#F5F9FF] p-3.5 sm:p-5 space-y-3.5">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-[#0755B8]" />
                   <h4 className="text-sm font-bold text-[#061B42]">
@@ -181,11 +179,10 @@ export default function Step3EventDetails({ data, errors, onChange, onBack, onNe
                           value={(data.additionalAttendees || [])[idx] || ''}
                           onChange={(e) => handleAdditionalNameChange(idx, e.target.value)}
                           placeholder={`Full name of attendee ${idx + 2}`}
-                          className={`w-full rounded-xl border bg-white py-2.5 px-3.5 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${
-                            fieldError
-                              ? 'border-red-500 focus:ring-red-500/20'
-                              : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
-                          }`}
+                          className={`w-full rounded-xl border bg-white py-2.5 px-3.5 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${fieldError
+                            ? 'border-red-500 focus:ring-red-500/20'
+                            : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
+                            }`}
                         />
                         {isOptionalExtra && (
                           <button
@@ -228,7 +225,7 @@ export default function Step3EventDetails({ data, errors, onChange, onBack, onNe
         <label htmlFor="referralSource" className="block text-sm font-semibold text-[#061B42]">
           How did you hear about this event? <span className="text-red-600">*</span>
         </label>
-        <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="How did you hear about this event">
+        <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5" role="radiogroup" aria-label="How did you hear about this event">
           {REFERRAL_SOURCES.map((source) => {
             const selected = data.referralSource === source
             return (
@@ -238,11 +235,10 @@ export default function Step3EventDetails({ data, errors, onChange, onBack, onNe
                 role="radio"
                 aria-checked={selected}
                 onClick={() => onChange('referralSource', source)}
-                className={`rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-semibold text-center transition cursor-pointer ${
-                  selected
-                    ? 'border-[#0755B8] bg-[#061B42] text-[#F5D98D] shadow-sm'
-                    : 'border-[#061B42]/15 bg-white text-[#061B42]/80 hover:border-[#35A9F5] hover:bg-[#F5F9FF]'
-                }`}
+                className={`min-h-[44px] rounded-xl border px-2.5 py-2.5 text-xs sm:text-sm font-semibold text-center leading-tight transition cursor-pointer ${selected
+                  ? 'border-[#0755B8] bg-[#061B42] text-[#F5D98D] shadow-sm'
+                  : 'border-[#061B42]/15 bg-white text-[#061B42]/80 hover:border-[#35A9F5] hover:bg-[#F5F9FF]'
+                  }`}
               >
                 {source}
               </button>
@@ -272,20 +268,19 @@ export default function Step3EventDetails({ data, errors, onChange, onBack, onNe
             value={data.businessRequirements}
             onChange={(e) => onChange('businessRequirements', e.target.value)}
             placeholder="Share partnership goals, specific topics you'd like covered, or questions for the Nexara 360 team..."
-            className="w-full rounded-xl border border-[#061B42]/15 bg-white py-3 pl-10 pr-4 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:border-[#0755B8] focus:outline-none focus:ring-2 focus:ring-[#35A9F5]/25 transition"
+            className="w-full rounded-xl border border-[#061B42]/15 bg-white py-3 pl-10 pr-4 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:border-[#0755B8] focus:outline-none focus:ring-2 focus:ring-[#35A9F5]/25 transition"
           />
         </div>
       </div>
 
       {/* Required Consent Checkbox */}
       <div
-        className={`rounded-xl border p-4 transition ${
-          errors.consent
-            ? 'border-red-400 bg-red-50/60'
-            : data.consent
-              ? 'border-[#0755B8]/40 bg-[#F5F9FF]'
-              : 'border-[#061B42]/15 bg-white'
-        }`}
+        className={`rounded-xl border p-4 transition ${errors.consent
+          ? 'border-red-400 bg-red-50/60'
+          : data.consent
+            ? 'border-[#0755B8]/40 bg-[#F5F9FF]'
+            : 'border-[#061B42]/15 bg-white'
+          }`}
       >
         <label className="flex items-start gap-3 cursor-pointer select-none">
           <input

@@ -1,12 +1,12 @@
-import { ArrowDownRight, Phone } from 'lucide-react'
+import { HeartHandshake, Phone } from 'lucide-react'
 import { EVENT_INFO } from '../data/eventConfig'
 import NexaraLogo from './NexaraLogo'
 
-export default function Navbar({ onRegisterClick }) {
-  const handleRegisterClick = (e) => {
+export default function Navbar({ onOpenThankYou }) {
+  const handleThankYouClick = (e) => {
     e.preventDefault()
-    if (onRegisterClick) {
-      onRegisterClick()
+    if (onOpenThankYou) {
+      onOpenThankYou()
       return
     }
     const el = document.getElementById('register')
@@ -33,14 +33,14 @@ export default function Navbar({ onRegisterClick }) {
             <span>{EVENT_INFO.phone}</span>
           </a>
 
-          <a
-            href="#register"
-            onClick={handleRegisterClick}
+          <button
+            type="button"
+            onClick={handleThankYouClick}
             className="inline-flex items-center gap-1.5 rounded-full bg-gold-gradient px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wide text-[#061B42] shadow-[0_4px_14px_-4px_rgba(217,170,67,0.65)] ring-1 ring-[#F5D98D] hover:brightness-105 active:scale-[0.98] transition cursor-pointer"
           >
-            <span>Registration</span>
-            <ArrowDownRight className="h-3.5 w-3.5" />
-          </a>
+            <HeartHandshake className="h-3.5 w-3.5" />
+            <span>Thank You Note</span>
+          </button>
         </div>
       </div>
     </header>

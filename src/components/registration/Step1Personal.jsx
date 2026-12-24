@@ -32,11 +32,10 @@ export default function Step1Personal({ data, errors, onChange, onNext }) {
               value={data.fullName}
               onChange={(e) => onChange('fullName', e.target.value)}
               placeholder="Enter your full name"
-              className={`w-full rounded-xl border bg-white py-3 pl-10 pr-4 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${
-                errors.fullName
-                  ? 'border-red-500 focus:ring-red-500/20'
-                  : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
-              }`}
+              className={`w-full rounded-xl border bg-white py-3 pl-10 pr-4 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${errors.fullName
+                ? 'border-red-500 focus:ring-red-500/20'
+                : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
+                }`}
             />
           </div>
           {errors.fullName && (
@@ -66,11 +65,10 @@ export default function Step1Personal({ data, errors, onChange, onNext }) {
               value={data.mobileNumber}
               onChange={(e) => onChange('mobileNumber', e.target.value)}
               placeholder="10-digit mobile number"
-              className={`w-full rounded-r-xl border bg-white py-3 px-3.5 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${
-                errors.mobileNumber
-                  ? 'border-red-500 focus:ring-red-500/20'
-                  : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
-              }`}
+              className={`w-full rounded-r-xl border bg-white py-3 px-3.5 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${errors.mobileNumber
+                ? 'border-red-500 focus:ring-red-500/20'
+                : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
+                }`}
             />
           </div>
           {errors.mobileNumber ? (
@@ -114,11 +112,10 @@ export default function Step1Personal({ data, errors, onChange, onNext }) {
               value={data.whatsappNumber}
               onChange={(e) => onChange('whatsappNumber', e.target.value)}
               placeholder="Optional WhatsApp number"
-              className={`w-full rounded-r-xl border bg-white py-3 px-3.5 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${
-                errors.whatsappNumber
-                  ? 'border-red-500 focus:ring-red-500/20'
-                  : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
-              }`}
+              className={`w-full rounded-r-xl border bg-white py-3 px-3.5 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${errors.whatsappNumber
+                ? 'border-red-500 focus:ring-red-500/20'
+                : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
+                }`}
             />
           </div>
           {errors.whatsappNumber && (
@@ -143,11 +140,10 @@ export default function Step1Personal({ data, errors, onChange, onNext }) {
               value={data.emailAddress}
               onChange={(e) => onChange('emailAddress', e.target.value)}
               placeholder="name@company.in"
-              className={`w-full rounded-xl border bg-white py-3 pl-10 pr-4 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${
-                errors.emailAddress
-                  ? 'border-red-500 focus:ring-red-500/20'
-                  : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
-              }`}
+              className={`w-full rounded-xl border bg-white py-3 pl-10 pr-4 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${errors.emailAddress
+                ? 'border-red-500 focus:ring-red-500/20'
+                : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
+                }`}
             />
           </div>
           {errors.emailAddress && (

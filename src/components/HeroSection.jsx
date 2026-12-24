@@ -90,7 +90,7 @@ export default function HeroSection() {
           <div className="mt-1.5 flex items-center justify-center gap-2.5">
             <span className="h-[1.5px] w-8 sm:w-14 bg-gradient-to-r from-transparent to-[#D9AA43]" />
             <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase text-[#061B42]">
-              YOU ARE CORDIALLY INVITED TO
+              EVENT CONCLUDED • THANK YOU FOR JOINING
             </span>
             <span className="h-[1.5px] w-8 sm:w-14 bg-gradient-to-l from-transparent to-[#D9AA43]" />
           </div>
@@ -109,11 +109,11 @@ export default function HeroSection() {
           </div>
 
           <p className="mt-2.5 mx-auto max-w-xl text-xs sm:text-sm leading-relaxed text-[#061B42]/85">
-            We are delighted to invite you on the official launch of Nexara&rsquo;s ambitious project to embark together on a journey of innovation, growth and excellence through the{' '}
+            Thank you for joining us at the official launch of Nexara&rsquo;s ambitious project &mdash; the{' '}
             <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#061B42] to-[#0755B8] px-2.5 py-0.5 text-[11px] sm:text-xs font-bold text-white shadow-sm align-baseline">
               {EVENT_INFO.launchProduct}
             </span>{' '}
-            platform.
+            platform &mdash; as we embarked together on a journey of innovation, growth, and excellence.
           </p>
         </motion.div>
 
@@ -126,7 +126,7 @@ export default function HeroSection() {
         >
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center rounded-full border border-[#D9AA43]/85 bg-gradient-to-r from-[#04122D] via-[#0755B8] to-[#04122D] px-4 py-0.5 shadow-sm">
             <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F5D98D] whitespace-nowrap">
-              EVENT DETAILS
+              EVENT SUMMARY • HELD ON
             </span>
           </div>
 
@@ -164,7 +164,7 @@ export default function HeroSection() {
         </motion.div>
 
         <p className="mt-3 text-[11px] sm:text-xs italic font-medium text-[#0755B8]/85">
-          Your presence will make this milestone event more special as we shape the future together.
+          Your presence made this milestone event truly special as we continue shaping the future together.
         </p>
       </div>
     </section>

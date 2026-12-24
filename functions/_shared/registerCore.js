@@ -1,3 +1,5 @@
+const REGISTRATION_CLOSED = true
+
 const ALLOWED_CATEGORIES = new Set([
   'ISP / Telecom',
   'LCO / Broadband',
@@ -168,6 +170,15 @@ export async function handleRegisterRequest(req, env = {}) {
     return jsonResponse(405, {
       success: false,
       error: 'Method not allowed. Use POST.',
+    })
+  }
+
+  if (REGISTRATION_CLOSED) {
+    return jsonResponse(410, {
+      success: false,
+      registrationClosed: true,
+      error:
+        'Thank you for your interest in NEXARA NETWORK – GROWTH GRID 2027. Our event held on 23 December 2026 has now concluded, and registrations are officially closed.',
     })
   }
 

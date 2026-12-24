@@ -30,7 +30,7 @@ export default function Step2Company({ data, errors, onChange, onBack, onNext })
               value={data.companyName}
               onChange={(e) => onChange('companyName', e.target.value)}
               placeholder="e.g., Company, Agency, Media, or Organization name"
-              className="w-full rounded-xl border border-[#061B42]/15 bg-white py-3 pl-10 pr-4 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:border-[#0755B8] focus:outline-none focus:ring-2 focus:ring-[#35A9F5]/25 transition"
+              className="w-full rounded-xl border border-[#061B42]/15 bg-white py-3 pl-10 pr-4 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:border-[#0755B8] focus:outline-none focus:ring-2 focus:ring-[#35A9F5]/25 transition"
             />
           </div>
         </div>
@@ -51,7 +51,7 @@ export default function Step2Company({ data, errors, onChange, onBack, onNext })
               value={data.designation}
               onChange={(e) => onChange('designation', e.target.value)}
               placeholder="e.g., Founder / Technical Lead / Media / Partner"
-              className="w-full rounded-xl border border-[#061B42]/15 bg-white py-3 pl-10 pr-4 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:border-[#0755B8] focus:outline-none focus:ring-2 focus:ring-[#35A9F5]/25 transition"
+              className="w-full rounded-xl border border-[#061B42]/15 bg-white py-3 pl-10 pr-4 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:border-[#0755B8] focus:outline-none focus:ring-2 focus:ring-[#35A9F5]/25 transition"
             />
           </div>
         </div>
@@ -71,11 +71,10 @@ export default function Step2Company({ data, errors, onChange, onBack, onNext })
               value={data.city}
               onChange={(e) => onChange('city', e.target.value)}
               placeholder="e.g., Greater Noida"
-              className={`w-full rounded-xl border bg-white py-3 pl-10 pr-4 text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${
-                errors.city
-                  ? 'border-red-500 focus:ring-red-500/20'
-                  : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
-              }`}
+              className={`w-full rounded-xl border bg-white py-3 pl-10 pr-4 text-base sm:text-sm text-[#061B42] placeholder:text-[#061B42]/35 focus:outline-none focus:ring-2 transition ${errors.city
+                ? 'border-red-500 focus:ring-red-500/20'
+                : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
+                }`}
             />
           </div>
           {errors.city && (
@@ -95,11 +94,10 @@ export default function Step2Company({ data, errors, onChange, onBack, onNext })
             name="state"
             value={data.state}
             onChange={(e) => onChange('state', e.target.value)}
-            className={`mt-1.5 w-full rounded-xl border bg-white py-3 px-3.5 text-sm text-[#061B42] focus:outline-none focus:ring-2 transition ${
-              errors.state
-                ? 'border-red-500 focus:ring-red-500/20'
-                : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
-            }`}
+            className={`mt-1.5 w-full rounded-xl border bg-white py-3 px-3.5 text-base sm:text-sm text-[#061B42] focus:outline-none focus:ring-2 transition ${errors.state
+              ? 'border-red-500 focus:ring-red-500/20'
+              : 'border-[#061B42]/15 focus:border-[#0755B8] focus:ring-[#35A9F5]/25'
+              }`}
           >
             <option value="">Select state / UT</option>
             {INDIAN_STATES.map((stateName) => (
@@ -120,7 +118,7 @@ export default function Step2Company({ data, errors, onChange, onBack, onNext })
           <span className="block text-sm font-semibold text-[#061B42]">
             Attendee / Business Category <span className="text-red-600">*</span>
           </span>
-          <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Attendee or Business Category">
+          <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5" role="radiogroup" aria-label="Attendee or Business Category">
             {BUSINESS_CATEGORIES.map((category) => {
               const selected = data.businessCategory === category
               return (
@@ -130,11 +128,10 @@ export default function Step2Company({ data, errors, onChange, onBack, onNext })
                   role="radio"
                   aria-checked={selected}
                   onClick={() => onChange('businessCategory', category)}
-                  className={`rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-semibold text-center transition cursor-pointer ${
-                    selected
-                      ? 'border-[#0755B8] bg-[#061B42] text-[#F5D98D] shadow-sm'
-                      : 'border-[#061B42]/15 bg-white text-[#061B42]/80 hover:border-[#35A9F5] hover:bg-[#F5F9FF]'
-                  }`}
+                  className={`min-h-[44px] rounded-xl border px-2.5 py-2.5 text-xs sm:text-sm font-semibold text-center leading-tight transition cursor-pointer ${selected
+                    ? 'border-[#0755B8] bg-[#061B42] text-[#F5D98D] shadow-sm'
+                    : 'border-[#061B42]/15 bg-white text-[#061B42]/80 hover:border-[#35A9F5] hover:bg-[#F5F9FF]'
+                    }`}
                 >
                   {category}
                 </button>

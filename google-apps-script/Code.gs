@@ -16,6 +16,7 @@
  */
 
 const SHEET_NAME = 'Registrations';
+const REGISTRATION_CLOSED = true;
 
 const HEADERS = [
   'Timestamp (IST)',
@@ -614,6 +615,15 @@ function doPost(e) {
     }
 
     const data = JSON.parse(e.postData.contents);
+
+    if (REGISTRATION_CLOSED) {
+      return jsonOutput_({
+        success: false,
+        registrationClosed: true,
+        error:
+          'Thank you for your interest in NEXARA NETWORK – GROWTH GRID 2027. Our event held on 23 December 2026 has now concluded, and registrations are officially closed.',
+      });
+    }
 
     // Optional shared secret validation
     const expectedSecret =
