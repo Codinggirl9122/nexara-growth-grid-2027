@@ -586,6 +586,237 @@ function sendItineraryToAllRegistered() {
   );
 }
 
+function checkEmailQuota() {
+  Logger.log('Remaining daily email quota: ' + MailApp.getRemainingDailyQuota());
+}
+
+function sendThankYouEmailToDelegate_(details) {
+  const recipient = String(details.emailAddress || '').trim();
+  if (!recipient) return false;
+
+  const rawName = String(details.fullName || 'Guest').trim() || 'Guest';
+  const fullName = escapeHtml_(rawName);
+
+  const subject = 'A Heartfelt Thank You from Team NEXARA! | GROWTH GRID 2027';
+
+  const plainBody =
+    'Dear ' +
+    rawName +
+    ',\n\n' +
+    'A Heartfelt Thank You from Team NEXARA!\n\n' +
+    'We extend our sincere gratitude to all our esteemed guests for taking time out of their busy schedules and gracing NEXARA – Growth Grid 2027 with their valuable presence.\n\n' +
+    'Your encouragement, participation and support made the event truly memorable and meaningful for us.\n\n' +
+    'As we embark on this exciting journey, we look forward to your valuable suggestions, guidance and continued support in turning our vision into reality — connecting millions of users through an integrated VAS platform, creating new opportunities and ensuring mutual growth and a true win-win for every stakeholder.\n\n' +
+    "Together, let's build a stronger, more connected and digitally empowered ecosystem.\n\n" +
+    'With sincere thanks and warm regards,\n' +
+    'Team NEXARA\n\n' +
+    'Email: info@nexaranetwork.in\n' +
+    'Contact: +91 991150 6677\n' +
+    'Connecting Networks. Empowering Futures.';
+
+  const htmlBody =
+    '<!DOCTYPE html>' +
+    '<html lang="en">' +
+    '<head>' +
+    '<meta charset="UTF-8" />' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
+    '<meta http-equiv="X-UA-Compatible" content="IE=edge" />' +
+    '<title>' + subject + '</title>' +
+    '<style type="text/css">' +
+    'body, table, td, p, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }' +
+    'table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; }' +
+    'img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; max-width: 100% !important; }' +
+    '@media only screen and (max-width: 600px) {' +
+    '  .outer-wrap { padding: 14px 10px !important; }' +
+    '  .container { width: 100% !important; max-width: 100% !important; }' +
+    '  .card { width: 100% !important; border-radius: 14px !important; }' +
+    '  .card-header { width: 100% !important; padding: 16px 14px !important; box-sizing: border-box !important; }' +
+    '  .card-body { width: 100% !important; padding: 18px 16px !important; box-sizing: border-box !important; }' +
+    '  .highlight-box { width: 100% !important; padding: 14px 14px !important; box-sizing: border-box !important; }' +
+    '  h1, h2 { font-size: 20px !important; line-height: 1.3 !important; }' +
+    '  p { font-size: 14.5px !important; line-height: 1.6 !important; }' +
+    '  .lead-greeting { font-size: 17px !important; line-height: 1.35 !important; }' +
+    '  .footer-cell { padding: 12px 16px !important; }' +
+    '}' +
+    '</style>' +
+    '</head>' +
+    '<body style="margin:0;padding:0;background-color:#F5F9FF;font-family:Arial,Helvetica,sans-serif;color:#061B42;width:100% !important;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#F5F9FF;margin:0;padding:0;">' +
+    '<tr>' +
+    '<td align="center" class="outer-wrap" style="padding:14px 12px;">' +
+    '<table role="presentation" class="container" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;margin:0 auto;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td style="padding:0;">' +
+    '<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#ffffff;border:1px solid #D9AA43;border-radius:16px;overflow:hidden;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td align="center" class="card-header" style="width:100%;box-sizing:border-box;background-color:#061B42;background-image:linear-gradient(135deg,#04122D,#061B42,#0755B8);padding:18px 20px 15px;text-align:center;border-bottom:3px solid #D9AA43;">' +
+    '<img src="https://nexara-growth-grid-2027.info-nexaranetwork.workers.dev/nexara-logo.png" alt="NEXARA NETWORK" width="118" height="42" style="display:block;margin:0 auto 8px;width:118px !important;max-width:118px !important;height:42px !important;border:0;" />' +
+    '<div style="margin:0;font-size:10px;line-height:1.3;letter-spacing:2px;text-transform:uppercase;color:#F5D98D;font-weight:bold;">A HEARTFELT THANK YOU</div>' +
+    '<h1 style="margin:5px 0 3px;font-size:22px;line-height:1.25;color:#ffffff;letter-spacing:0.5px;font-weight:bold;">GROWTH GRID <span style="color:#F5D98D;">2027</span></h1>' +
+    '<div style="margin:0;font-size:11px;line-height:1.3;letter-spacing:2px;color:#35A9F5;font-weight:bold;">BUILD &bull; GROW &bull; SCALE</div>' +
+    '</td>' +
+    '</tr>' +
+    '<tr>' +
+    '<td class="card-body" style="width:100%;box-sizing:border-box;padding:22px 24px;background-color:#ffffff;color:#061B42;">' +
+    '<p class="lead-greeting" style="margin:0 0 12px;font-size:17px;line-height:1.35;font-weight:bold;color:#061B42;">Dear ' +
+    fullName +
+    ',</p>' +
+    '<p style="margin:0 0 12px;font-size:15px;line-height:1.45;font-weight:bold;color:#0755B8;">' +
+    'A Heartfelt Thank You from Team NEXARA!' +
+    '</p>' +
+    '<p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#1e293b;">' +
+    'We extend our sincere gratitude to all our esteemed guests for taking time out of their busy schedules and gracing <strong>NEXARA &ndash; Growth Grid 2027</strong> with their valuable presence.' +
+    '</p>' +
+    '<p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#1e293b;">' +
+    'Your encouragement, participation and support made the event truly memorable and meaningful for us.' +
+    '</p>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:14px;box-sizing:border-box;">' +
+    '<tr>' +
+    '<td class="highlight-box" style="width:100%;box-sizing:border-box;background-color:#F5F9FF;border-left:4px solid #D9AA43;border-radius:10px;padding:14px 16px;border-top:1px solid #dbeafe;border-right:1px solid #dbeafe;border-bottom:1px solid #dbeafe;">' +
+    '<p style="margin:0;font-size:13.5px;line-height:1.6;color:#061B42;">' +
+    'As we embark on this exciting journey, we look forward to your valuable suggestions, guidance and continued support in turning our vision into reality &mdash; connecting millions of users through an integrated VAS platform, creating new opportunities and ensuring mutual growth and a true win-win for every stakeholder.' +
+    '</p>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '<p style="margin:0 0 14px;font-size:14px;line-height:1.6;font-weight:bold;color:#0755B8;">' +
+    'Together, let&rsquo;s build a stronger, more connected and digitally empowered ecosystem.' +
+    '</p>' +
+    '<p style="margin:0 0 14px;font-size:13.5px;line-height:1.55;color:#061B42;">' +
+    'With sincere thanks and warm regards,<br />' +
+    '<strong>Team NEXARA</strong>' +
+    '</p>' +
+    '<div style="height:1px;line-height:1px;background-color:#e2e8f0;margin:0 0 12px;">&nbsp;</div>' +
+    '<p style="margin:0;font-size:12.5px;line-height:1.5;color:#475569;">' +
+    'Reach us at <strong>+91 991150 6677</strong> or <a href="mailto:info@nexaranetwork.in" style="color:#0755B8;text-decoration:underline;">info@nexaranetwork.in</a>.' +
+    '</p>' +
+    '</td>' +
+    '</tr>' +
+    '<tr>' +
+    '<td align="center" class="footer-cell" style="width:100%;box-sizing:border-box;background-color:#061B42;padding:12px 18px;text-align:center;color:#F5D98D;font-size:12px;line-height:1.4;">' +
+    '<em>Connecting Networks. Empowering Futures.</em>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</td>' +
+    '</tr>' +
+    '</table>' +
+    '</body>' +
+    '</html>';
+
+  MailApp.sendEmail({
+    to: recipient,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody,
+    name: 'Team NEXARA – Growth Grid 2027',
+  });
+  return true;
+}
+
+function testThankYouEmail() {
+  const testEmail = 'nishiwork1234@gmail.com';
+  let fullName = 'Nishi';
+
+  const sheet = getOrCreateSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow >= 2) {
+    const rows = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
+    for (let i = rows.length - 1; i >= 0; i -= 1) {
+      if (String(rows[i][5] || '').trim().toLowerCase() === testEmail.toLowerCase()) {
+        fullName = String(rows[i][3] || '').trim() || fullName;
+        break;
+      }
+    }
+  }
+
+  sendThankYouEmailToDelegate_({
+    fullName: fullName,
+    emailAddress: testEmail,
+  });
+  Logger.log('Test thank-you email sent to ' + testEmail + ' (' + fullName + ')');
+}
+
+function sendThankYouToAllRegistered() {
+  const sheet = getOrCreateSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) {
+    Logger.log('No registrations found.');
+    return;
+  }
+
+  const thankYouCol = 20; // Column T
+  const headerCell = sheet.getRange(1, thankYouCol);
+  if (!String(headerCell.getValue() || '').trim()) {
+    headerCell
+      .setValue('Thank You Sent')
+      .setBackground('#061B42')
+      .setFontColor('#F5D98D')
+      .setFontWeight('bold');
+  }
+
+  const dataRange = sheet.getRange(2, 1, lastRow - 1, thankYouCol);
+  const rows = dataRange.getValues();
+  const seenEmails = {};
+  const timestamp =
+    Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd/MM/yyyy HH:mm') + ' IST';
+
+  let sentCount = 0;
+  let skippedCount = 0;
+
+  // Record any emails that were already sent in previous runs so duplicate rows stay skipped
+  for (let i = 0; i < rows.length; i += 1) {
+    const existingEmail = String(rows[i][5] || '').trim().toLowerCase();
+    const existingStatus = String(rows[i][thankYouCol - 1] || '').trim();
+    if (existingEmail && existingStatus && existingStatus.indexOf('Sent') === 0) {
+      seenEmails[existingEmail] = true;
+    }
+  }
+
+  for (let i = 0; i < rows.length; i += 1) {
+    const row = rows[i];
+    const fullName = String(row[3] || '').trim() || 'Guest';
+    const emailRaw = String(row[5] || '').trim();
+    const emailKey = emailRaw.toLowerCase();
+    const alreadySent = String(row[thankYouCol - 1] || '').trim();
+
+    if (!emailKey || emailKey.indexOf('@') === -1) {
+      skippedCount += 1;
+      continue;
+    }
+
+    if (alreadySent || seenEmails[emailKey]) {
+      if (seenEmails[emailKey] && !alreadySent) {
+        sheet.getRange(i + 2, thankYouCol).setValue('Duplicate skipped (' + timestamp + ')');
+      }
+      skippedCount += 1;
+      continue;
+    }
+
+    sendThankYouEmailToDelegate_({
+      fullName: fullName,
+      emailAddress: emailRaw,
+    });
+
+    seenEmails[emailKey] = true;
+    sheet.getRange(i + 2, thankYouCol).setValue('Sent (' + timestamp + ')');
+    sentCount += 1;
+    Utilities.sleep(250);
+  }
+
+  Logger.log(
+    'Thank You blast complete. Sent: ' +
+      sentCount +
+      ', Skipped: ' +
+      skippedCount +
+      ', Remaining quota: ' +
+      MailApp.getRemainingDailyQuota()
+  );
+}
+
 function doGet() {
   return jsonOutput_({
     success: true,
